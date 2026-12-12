@@ -68,10 +68,10 @@ target_link_libraries(save_sync PRIVATE save_sync_core)
 find_package(Threads REQUIRED)
 target_link_libraries(save_sync PRIVATE Threads::Threads)
 
-# The libsmb2 licence goes into the package beside the mod's own.
-add_custom_command(TARGET save_sync POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy "${libsmb2_SOURCE_DIR}/LICENCE-LGPL-2.1.txt"
-          "${CMAKE_BINARY_DIR}/package/save_sync/LICENSE.libsmb2-LGPL-2.1.txt")
+# libsmb2's licence is LICENSE.libsmb2-LGPL-2.1.txt at the top of this repository (a copy of its
+# LICENCE-LGPL-2.1.txt): openrac_add_mod packs every LICENSE* beside the manifest. It is kept in the
+# repository, not copied from the checkout, so .gitattributes gives it the same bytes on every
+# platform (a Windows checkout of libsmb2 has CRLF line ends, and the platforms' archives must agree).
 
 # Tests: the sync on folders in a temporary directory (no game, no network).
 if(NOT CMAKE_CROSSCOMPILING)
