@@ -1,17 +1,36 @@
 # Save Sync
 
-An OpenRAC mod that keeps your **Ratchet & Clank** saves on a NAS or in a folder, so you can play on
-several devices (Windows, Linux, macOS, Android) and pick up where you left off.
+[![build](https://github.com/BarMy49/openrac-save-sync/actions/workflows/build.yml/badge.svg)](https://github.com/BarMy49/openrac-save-sync/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/BarMy49/openrac-save-sync)](https://github.com/BarMy49/openrac-save-sync/releases/latest)
+[![license](https://img.shields.io/github/license/BarMy49/openrac-save-sync)](LICENSE)
+
+An [OpenRAC](https://github.com/OpenRAC/OpenRAC) mod that keeps your **Ratchet & Clank** saves on a
+NAS or in a folder, so you can play on several devices (Windows, Linux, macOS, Android) and pick up
+where you left off.
+
+![The title screen asking whether to download the newer saves from the NAS](https://raw.githubusercontent.com/BarMy49/openrac-save-sync/main/docs/screenshots/title-prompt.jpg)
 
 - **When the game saves** (the pause menu's Save, or an autosave), the memory card is uploaded.
 - **When you quit**, anything not uploaded yet is uploaded.
 - **At start**, the mod compares this device's card with the NAS copy. If the NAS copy is newer,
-  the title screen asks *"NAS saves are newer (12-12 18:04). Download?"* in the game's own
-  prompt box: Cross downloads, Triangle keeps this device's saves.
+  the title screen asks in the game's own prompt box (above): Cross downloads, Triangle keeps this
+  device's saves.
 - **Save Sync** in the title's main menu (under Load Game) shows the status and lets you download,
   upload or check again by hand.
 
+| The main menu | The Save Sync page |
+|---|---|
+| ![Save Sync in the title's main menu, under Load Game](https://raw.githubusercontent.com/BarMy49/openrac-save-sync/main/docs/screenshots/main-menu.jpg) | ![The Save Sync page: status, the NAS copy's time and device, and Download, Upload and Check again](https://raw.githubusercontent.com/BarMy49/openrac-save-sync/main/docs/screenshots/save-sync-page.jpg) |
+
 PAL and NTSC-U discs. Needs OpenRAC's mod interface 1.11 or newer.
+
+## Installing
+
+In the OpenRAC launcher's **Mods** tab, choose **Add from a link** and paste
+`https://github.com/BarMy49/openrac-save-sync`. The launcher downloads the build for your system from
+the [latest release](https://github.com/BarMy49/openrac-save-sync/releases/latest) and checks it
+against its `SHA256SUMS`. You can also download `save-sync-<version>.zip` from the release and use
+**Add a mod**.
 
 ## Setting it up
 
