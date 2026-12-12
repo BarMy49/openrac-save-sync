@@ -1,0 +1,148 @@
+{
+  "format": 2,
+  "id": "save-sync",
+  "name": "Save Sync",
+  "version": "0.1.0",
+  "author": "BarMy49",
+  "description": "Keeps your Ratchet & Clank saves on a NAS (SMB share) or a folder: uploaded each time the game saves and when you quit, and offered at the title screen when the NAS copy is newer than this device's. Backups are kept on both sides.",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/BarMy49/openrac-save-sync",
+  "api": "1.11",
+  "games": {
+    "rac1": [
+      "pal",
+      "ntsc"
+    ]
+  },
+  "multiplayer": "cosmetic",
+  "hooks": [
+    "rac1.save.prepare",
+    "rac1.save.request_autosave"
+  ],
+  "settings": [
+    {
+      "key": "remote",
+      "name": "NAS or folder",
+      "type": "string",
+      "default": "",
+      "max_length": 400,
+      "section": "Where",
+      "description": "An SMB share, smb://nas/share/folder (works on every system, Android too), or a folder on this computer, such as a mounted share. The folder must exist already."
+    },
+    {
+      "key": "smb_user",
+      "name": "SMB user",
+      "type": "string",
+      "default": "",
+      "max_length": 120,
+      "section": "Where",
+      "description": "The NAS account. Empty: the user in the address, or a guest login."
+    },
+    {
+      "key": "smb_password",
+      "name": "SMB password",
+      "type": "string",
+      "default": "",
+      "max_length": 120,
+      "section": "Where",
+      "description": "Kept as plain text in OpenRAC's mod list (plugins.json): use a NAS account that can only reach the saves folder."
+    },
+    {
+      "key": "smb_domain",
+      "name": "SMB domain",
+      "type": "string",
+      "default": "",
+      "max_length": 120,
+      "section": "Where",
+      "description": "Only for a share in a Windows domain; usually empty."
+    },
+    {
+      "key": "device_name",
+      "name": "This device's name",
+      "type": "string",
+      "default": "",
+      "max_length": 40,
+      "section": "Where",
+      "description": "Shown beside the NAS copy, so you know where it came from. Empty: the platform (macos-arm64)."
+    },
+    {
+      "key": "on_start",
+      "name": "At start",
+      "type": "choice",
+      "default": "ask",
+      "section": "Syncing",
+      "choices": [
+        {
+          "value": "ask",
+          "name": "Ask when the NAS is newer"
+        },
+        {
+          "value": "newer",
+          "name": "Download newer without asking"
+        },
+        {
+          "value": "off",
+          "name": "Do not check"
+        }
+      ],
+      "description": "What happens when the NAS has saves this device does not. When both changed, it always asks. A device with no saves at all downloads without asking."
+    },
+    {
+      "key": "upload_on_save",
+      "name": "Upload when the game saves",
+      "type": "bool",
+      "default": true,
+      "section": "Syncing"
+    },
+    {
+      "key": "upload_on_quit",
+      "name": "Upload when quitting",
+      "type": "bool",
+      "default": true,
+      "section": "Syncing"
+    },
+    {
+      "key": "backups",
+      "name": "Backups kept",
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 100,
+      "section": "Syncing",
+      "description": "Copies kept of what each upload or download replaced: on the NAS (<card>.backups) and on this device (Save Sync's mod files)."
+    },
+    {
+      "key": "timeout",
+      "name": "NAS timeout (seconds)",
+      "type": "int",
+      "default": 10,
+      "min": 2,
+      "max": 60,
+      "section": "Advanced"
+    },
+    {
+      "key": "card_folder",
+      "name": "Memory card folder",
+      "type": "string",
+      "default": "",
+      "max_length": 400,
+      "section": "Advanced",
+      "description": "Empty: the one OpenRAC uses (memcard/SCES_509.16 or SCUS_971.99 in its data folder)."
+    },
+    {
+      "key": "notices",
+      "name": "Messages on screen",
+      "type": "bool",
+      "default": true,
+      "section": "Advanced"
+    },
+    {
+      "key": "trace",
+      "name": "Trace",
+      "type": "bool",
+      "default": false,
+      "section": "Advanced",
+      "description": "More lines in the game's log, for bug reports."
+    }
+  ]
+}
